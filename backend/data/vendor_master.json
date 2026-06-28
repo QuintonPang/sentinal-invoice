@@ -1,0 +1,42 @@
+[
+  {
+    "vendor_id": "MY-VEND-001",
+    "company_name": "Awan Timur Logistics Sdn Bhd",
+    "historical_bank_accounts": ["514220889017", "514220889025"],
+    "typical_amount_min": 8500,
+    "typical_amount_max": 42000,
+    "legitimate_email_domain": "awantimur.com.my"
+  },
+  {
+    "vendor_id": "MY-VEND-002",
+    "company_name": "Bumi Cekap Office Supplies Sdn Bhd",
+    "historical_bank_accounts": ["860133440021"],
+    "typical_amount_min": 1200,
+    "typical_amount_max": 9800,
+    "legitimate_email_domain": "bumicekap.my"
+  },
+  {
+    "vendor_id": "MY-VEND-003",
+    "company_name": "Straits SecurePay Solutions Sdn Bhd",
+    "historical_bank_accounts": ["102455778812", "102455778839"],
+    "typical_amount_min": 15000,
+    "typical_amount_max": 65000,
+    "legitimate_email_domain": "straitssecurepay.com"
+  },
+  {
+    "vendor_id": "MY-VEND-004",
+    "company_name": "Kelana Cloud Services Sdn Bhd",
+    "historical_bank_accounts": ["359900120442"],
+    "typical_amount_min": 6000,
+    "typical_amount_max": 28000,
+    "legitimate_email_domain": "kelanacloud.com.my"
+  },
+  {
+    "vendor_id": "MY-VEND-005",
+    "company_name": "Meranti Industrial Parts Sdn Bhd",
+    "historical_bank_accounts": ["704488120077", "704488120085"],
+    "typical_amount_min": 22000,
+    "typical_amount_max": 95000,
+    "legitimate_email_domain": "merantiparts.com.my"
+  }
+]

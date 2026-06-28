@@ -1,0 +1,17 @@
+{
+  "INV-AWAN-2026-0417": {
+    "verdict": "High",
+    "domain_analysis": "The sender domain awantirnur.com.my is visually close to awantimur.com.my and appears to swap letter shapes in a way consistent with typosquatting.",
+    "explanation": "The invoice combines two high-confidence warning signs: a new bank account that is not in the vendor master and a sender domain that closely imitates the legitimate vendor domain. Even though the amount is plausible for this vendor, the payment instruction change should be treated as a likely BEC attempt."
+  },
+  "INV-BUMI-2026-0094": {
+    "verdict": "Low",
+    "domain_analysis": "The sender domain matches the legitimate vendor domain in the vendor master.",
+    "explanation": "No deterministic checks were triggered. The bank account, amount range, and sender domain are consistent with the known vendor profile, so this invoice can proceed through normal controls."
+  },
+  "INV-MERANTI-2026-1188": {
+    "verdict": "Medium",
+    "domain_analysis": "The sender domain meranti-parts.com.my resembles the legitimate domain merantiparts.com.my but uses an added separator.",
+    "explanation": "The bank account matches a known account, but the sender domain has a mild lookalike pattern and the amount is near the upper edge of the vendor's normal range. Finance should verify the invoice through an existing contact channel before release."
+  }
+}

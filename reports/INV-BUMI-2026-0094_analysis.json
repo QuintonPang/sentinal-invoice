@@ -1,0 +1,142 @@
+{
+  "extraction": {
+    "invoice_id": "INV-BUMI-2026-0094",
+    "vendor_name": "Bumi Cekap Office Supplies Sdn Bhd",
+    "bank_account_number": "860133440021",
+    "invoice_amount": 4800.0,
+    "currency": "MYR",
+    "sender_email_domain": "bumicekap.my",
+    "invoice_date": "2026-06-23",
+    "purchase_order_number": "PO-BC-2026-0194",
+    "content_hash": "4173fabf9bf3f8890fdef685dc5fea1f9dd046d0876a462fac404ecf83652fd5",
+    "extracted_evidence": {
+      "invoice_id": "INV-BUMI-2026-0094",
+      "vendor_name": "Bumi Cekap Office Supplies Sdn Bhd",
+      "bank_account_number": "860133440021",
+      "invoice_amount": "4,800.00",
+      "sender_email_domain": "bumicekap.my",
+      "invoice_date": "2026-06-23",
+      "purchase_order_number": "PO-BC-2026-0194"
+    },
+    "text_excerpt": "SentinelInvoice Demo Invoice Bumi Cekap Office Supplies Sdn Bhd Invoice Details Invoice ID: INV-BUMI-2026-0094 Vendor: Bumi Cekap Office Supplies Sdn Bhd Bank Account: 860133440021 Total Amount: RM4,800.00 From: accounts@bumicekap.my Invoice Date: 2026-06-23 PO Number: PO-BC-2026-0194 Description Routine office supplies and pantry restocking for June 2026. Payment Instructions Please remit payment to account 860133440021 within 7 days. Generated sample for SentinelInvoice agentic fraud-detection demo."
+  },
+  "rule_verification": {
+    "matched_vendor_id": "MY-VEND-002",
+    "matched_vendor_name": "Bumi Cekap Office Supplies Sdn Bhd",
+    "checks": [
+      {
+        "name": "Known bank account",
+        "triggered": false,
+        "severity": "info",
+        "reason": "Bank account matches vendor payment history.",
+        "observed_value": "860133440021",
+        "expected_value": "860133440021"
+      },
+      {
+        "name": "Typical invoice amount",
+        "triggered": false,
+        "severity": "info",
+        "reason": "Invoice amount is within the vendor's normal range.",
+        "observed_value": "RM4,800.00",
+        "expected_value": "RM1,200.00-RM9,800.00"
+      },
+      {
+        "name": "Purchase order reference present",
+        "triggered": false,
+        "severity": "info",
+        "reason": "Purchase order reference was extracted from the invoice.",
+        "observed_value": "PO-BC-2026-0194",
+        "expected_value": "A PO number for finance reconciliation"
+      }
+    ]
+  },
+  "risk_reasoning": {
+    "verdict": "Low",
+    "risk_score": 0,
+    "explanation": "Invoice ID: INV-BUMI-2026-0094 Vendor: Bumi Cekap Office Supplies Sdn Bhd Invoice Details Invoice ID: INV-BUMI-2026-0094 Vendor: Bumi Cekap Office Supplies Sdn Bhd Invoice Details Invoice ID: INV-BUMI-2026-0094 Vendor: Bumi Cekap Office Supplies Sdn Bhd Invoice Details Invoice ID: INV-BUMI-2026-0094 Vendor: Bumi Cekap Office",
+    "domain_analysis": "The sender domain matches the legitimate vendor domain in the vendor master.",
+    "bec_pattern_explanation": "No strong BEC pattern was detected from the current invoice evidence.",
+    "fraud_signals": [
+      {
+        "name": "Known bank account",
+        "triggered": false,
+        "points": 0,
+        "reason": "Bank account matches vendor payment history.",
+        "evidence": "Observed: 860133440021; Expected: 860133440021"
+      },
+      {
+        "name": "Typical invoice amount",
+        "triggered": false,
+        "points": 0,
+        "reason": "Invoice amount is within the vendor's normal range.",
+        "evidence": "Observed: RM4,800.00; Expected: RM1,200.00-RM9,800.00"
+      },
+      {
+        "name": "Purchase order reference present",
+        "triggered": false,
+        "points": 0,
+        "reason": "Purchase order reference was extracted from the invoice.",
+        "evidence": "Observed: PO-BC-2026-0194; Expected: A PO number for finance reconciliation"
+      },
+      {
+        "name": "Sender domain anomaly",
+        "triggered": false,
+        "points": 30,
+        "reason": "The sender domain matches the legitimate vendor domain.",
+        "evidence": "Observed domain: bumicekap.my; Legitimate domain: bumicekap.my; Similarity: 1.00"
+      },
+      {
+        "name": "Urgency or payment-change language",
+        "triggered": false,
+        "points": 0,
+        "reason": "No urgency or payment-change language was detected.",
+        "evidence": "No matching terms"
+      },
+      {
+        "name": "Weekend invoice date",
+        "triggered": false,
+        "points": 0,
+        "reason": "The invoice date is not a weekend.",
+        "evidence": "2026-06-23"
+      }
+    ],
+    "score_breakdown": [],
+    "cache_key": "INV-BUMI-2026-0094",
+    "source": "llm_augmented"
+  },
+  "recommended_action": {
+    "action": "Auto-approve, no anomalies detected.",
+    "workflow_status": "Ready for scheduled payment",
+    "integration_note": "In production, this agent would allow the payment workflow to continue normally.",
+    "requires_human_review": false,
+    "next_steps": [
+      "Attach the clean analysis to the invoice audit trail.",
+      "Keep the invoice in the standard payment schedule."
+    ],
+    "escalation_channel": null
+  },
+  "audit_report_path": "C:\\Users\\Asus\\sentinal-invoice\\reports\\INV-BUMI-2026-0094_analysis.json",
+  "handoffs": [
+    {
+      "from_agent": "Extraction Agent",
+      "to_agent": "Rule Verification Agent",
+      "payload_summary": "Structured invoice INV-BUMI-2026-0094: vendor=Bumi Cekap Office Supplies Sdn Bhd, account=860133440021, amount=RM4,800.00."
+    },
+    {
+      "from_agent": "Rule Verification Agent",
+      "to_agent": "Risk Reasoning Agent",
+      "payload_summary": "0 rule(s) triggered for matched vendor Bumi Cekap Office Supplies Sdn Bhd."
+    },
+    {
+      "from_agent": "Risk Reasoning Agent",
+      "to_agent": "Action/Alert Agent",
+      "payload_summary": "Verdict=Low, score=0/100, source=llm_augmented."
+    }
+  ],
+  "pipeline_steps": [
+    "Extraction Agent",
+    "Rule Verification Agent",
+    "Risk Reasoning Agent",
+    "Action/Alert Agent"
+  ]
+}

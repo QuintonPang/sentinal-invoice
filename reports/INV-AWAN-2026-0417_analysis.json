@@ -1,0 +1,169 @@
+{
+  "extraction": {
+    "invoice_id": "INV-AWAN-2026-0417",
+    "vendor_name": "Awan Timur Logistics Sdn Bhd",
+    "bank_account_number": "998877665544",
+    "invoice_amount": 18500.0,
+    "currency": "MYR",
+    "sender_email_domain": "awantirnur.com.my",
+    "invoice_date": "2026-06-20",
+    "purchase_order_number": null,
+    "content_hash": "aadba58a2378538fbf59fce5bd423cb885923a0729099ac2365cfeaa8368dbef",
+    "extracted_evidence": {
+      "invoice_id": "INV-AWAN-2026-0417",
+      "vendor_name": "Awan Timur Logistics Sdn Bhd",
+      "bank_account_number": "998877665544",
+      "invoice_amount": "18,500.00",
+      "sender_email_domain": "awantirnur.com.my",
+      "invoice_date": "2026-06-20"
+    },
+    "text_excerpt": "SentinelInvoice Demo Invoice Awan Timur Logistics Sdn Bhd Invoice Details Invoice ID: INV-AWAN-2026-0417 Vendor: Awan Timur Logistics Sdn Bhd Bank Account: 998877665544 Total Amount: RM18,500.00 From: billing@awantirnur.com.my Invoice Date: 2026-06-20 Description Expedited freight charges. Payment requested to updated settlement account. Payment Instructions Please remit payment to account 998877665544 within 7 days. Generated sample for SentinelInvoice agentic fraud-detection demo."
+  },
+  "rule_verification": {
+    "matched_vendor_id": "MY-VEND-001",
+    "matched_vendor_name": "Awan Timur Logistics Sdn Bhd",
+    "checks": [
+      {
+        "name": "Known bank account",
+        "triggered": true,
+        "severity": "critical",
+        "reason": "998877665544 is not a historical account for Awan Timur Logistics Sdn Bhd.",
+        "observed_value": "998877665544",
+        "expected_value": "514220889017, 514220889025"
+      },
+      {
+        "name": "Typical invoice amount",
+        "triggered": false,
+        "severity": "info",
+        "reason": "Invoice amount is within the vendor's normal range.",
+        "observed_value": "RM18,500.00",
+        "expected_value": "RM8,500.00-RM42,000.00"
+      },
+      {
+        "name": "Purchase order reference present",
+        "triggered": true,
+        "severity": "warning",
+        "reason": "No purchase order reference was extracted from the invoice.",
+        "observed_value": "Missing",
+        "expected_value": "A PO number for finance reconciliation"
+      }
+    ]
+  },
+  "risk_reasoning": {
+    "verdict": "High",
+    "risk_score": 98,
+    "explanation": "Invoice details:\nInvoice ID: INV-AWAN-2026-0417 Vendor: Awan Timur Logistics Sdn Bhd Invoice Details Invoice ID: INV-AWAN-2026-0417 Vendor: Awan Timur Logistics Sdn Bhd Invoice Details Invoice ID: INV-AWAN-2026-0417 Vendor: Awan Timur Logistics Sdn Bhd Invoice Details Invoice ID: INV-AWAN-2026-0417 Vendor: Awan Timur Logistics Sdn Bhd Inv",
+    "domain_analysis": "The sender domain awantirnur.com.my is visually close to awantimur.com.my and appears to swap letter shapes in a way consistent with typosquatting.",
+    "bec_pattern_explanation": "This resembles payment-redirection BEC: the invoice uses a known vendor identity while introducing a different payment account and a lookalike sender domain.",
+    "fraud_signals": [
+      {
+        "name": "Known bank account",
+        "triggered": true,
+        "points": 40,
+        "reason": "998877665544 is not a historical account for Awan Timur Logistics Sdn Bhd.",
+        "evidence": "Observed: 998877665544; Expected: 514220889017, 514220889025"
+      },
+      {
+        "name": "Typical invoice amount",
+        "triggered": false,
+        "points": 0,
+        "reason": "Invoice amount is within the vendor's normal range.",
+        "evidence": "Observed: RM18,500.00; Expected: RM8,500.00-RM42,000.00"
+      },
+      {
+        "name": "Purchase order reference present",
+        "triggered": true,
+        "points": 12,
+        "reason": "No purchase order reference was extracted from the invoice.",
+        "evidence": "Observed: Missing; Expected: A PO number for finance reconciliation"
+      },
+      {
+        "name": "Sender domain anomaly",
+        "triggered": true,
+        "points": 30,
+        "reason": "The sender domain awantirnur.com.my is similar to awantimur.com.my, which may indicate typosquatting.",
+        "evidence": "Observed domain: awantirnur.com.my; Legitimate domain: awantimur.com.my; Similarity: 0.91"
+      },
+      {
+        "name": "Urgency or payment-change language",
+        "triggered": true,
+        "points": 10,
+        "reason": "Invoice text contains wording often seen in payment-redirection attempts.",
+        "evidence": "expedited, updated settlement"
+      },
+      {
+        "name": "Weekend invoice date",
+        "triggered": true,
+        "points": 6,
+        "reason": "The invoice date falls on a weekend, which can be a mild operational anomaly.",
+        "evidence": "2026-06-20"
+      }
+    ],
+    "score_breakdown": [
+      {
+        "label": "Known bank account",
+        "points": 40,
+        "reason": "998877665544 is not a historical account for Awan Timur Logistics Sdn Bhd."
+      },
+      {
+        "label": "Purchase order reference present",
+        "points": 12,
+        "reason": "No purchase order reference was extracted from the invoice."
+      },
+      {
+        "label": "Sender domain anomaly",
+        "points": 30,
+        "reason": "The sender domain awantirnur.com.my is similar to awantimur.com.my, which may indicate typosquatting."
+      },
+      {
+        "label": "Urgency or payment-change language",
+        "points": 10,
+        "reason": "Invoice text contains wording often seen in payment-redirection attempts."
+      },
+      {
+        "label": "Weekend invoice date",
+        "points": 6,
+        "reason": "The invoice date falls on a weekend, which can be a mild operational anomaly."
+      }
+    ],
+    "cache_key": "INV-AWAN-2026-0417",
+    "source": "llm_augmented"
+  },
+  "recommended_action": {
+    "action": "Hold payment pending finance manager review and vendor callback verification.",
+    "workflow_status": "Payment run paused",
+    "integration_note": "In production, this agent would place a hold in Xero or QuickBooks before bank release.",
+    "requires_human_review": true,
+    "next_steps": [
+      "Freeze the scheduled payment run for this invoice.",
+      "Call the vendor using an existing trusted phone number, not the invoice email.",
+      "Request written confirmation for any bank-account change.",
+      "Attach the agent evidence to the finance review ticket."
+    ],
+    "escalation_channel": "Finance Manager + Procurement Owner"
+  },
+  "audit_report_path": "C:\\Users\\Asus\\sentinal-invoice\\reports\\INV-AWAN-2026-0417_analysis.json",
+  "handoffs": [
+    {
+      "from_agent": "Extraction Agent",
+      "to_agent": "Rule Verification Agent",
+      "payload_summary": "Structured invoice INV-AWAN-2026-0417: vendor=Awan Timur Logistics Sdn Bhd, account=998877665544, amount=RM18,500.00."
+    },
+    {
+      "from_agent": "Rule Verification Agent",
+      "to_agent": "Risk Reasoning Agent",
+      "payload_summary": "2 rule(s) triggered for matched vendor Awan Timur Logistics Sdn Bhd."
+    },
+    {
+      "from_agent": "Risk Reasoning Agent",
+      "to_agent": "Action/Alert Agent",
+      "payload_summary": "Verdict=High, score=98/100, source=llm_augmented."
+    }
+  ],
+  "pipeline_steps": [
+    "Extraction Agent",
+    "Rule Verification Agent",
+    "Risk Reasoning Agent",
+    "Action/Alert Agent"
+  ]
+}
